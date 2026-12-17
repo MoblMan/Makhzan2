@@ -1,0 +1,48 @@
+/* پشتیبان‌گیری — منطق خالص (بدون DOM/دیتابیس؛ قابل تست): فایل‌ها و مشتری‌ها → ردیف‌های Excel/CSV */
+const BackupCore = (() => {
+  const U = Utils, L = ListingsCore, C = ClientsCore;
+  const dateOf = (iso) => (iso ? U.faDateShort(iso) : '');
+  const num = (v) => (v === null || v === undefined || v === '' || !isFinite(Number(v)) ? '' : Number(v));
+  const txt = (v) => (v === null || v === undefined ? '' : String(v));
+  const floorCell = (f) => (f === null || f === undefined ? '' : f === 0 ? 'همکف' : f < 0 ? 'زیرزمین' : Number(f));
+  const byNewest = (a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || ''));
+
+  const LISTING_HEAD = ['ردیف', 'نوع', 'محله', 'متراژ', 'طبقه', 'سن بنا (سال)', 'قیمت فروش (تومان)', 'رهن (تومان)', 'اجاره‌ی ماهانه (تومان)', 'وضعیت', 'ویژگی‌ها', 'نام مالک', 'شماره‌ی مالک', 'آدرس دقیق', 'همکاری باز', 'تاریخ ثبت'];
+  const CLIENT_HEAD = ['ردیف', 'نام', 'شماره', 'قصد', 'حداکثر بودجه‌ی خرید (تومان)', 'حداکثر اجاره (تومان)', 'محله‌ها', 'حداقل متراژ', 'حداکثر متراژ', 'موارد مهم', 'مرحله', 'تاریخ پیگیری بعدی', 'دلیل از دست رفتن', 'تاریخ ثبت'];
+
+  function listingRows(listings) {
+    return (listings || []).slice().sort(byNewest).map((l, i) => [
+      i + 1, (L.TYPES[l.type] || {}).label || txt(l.type), txt(l.area), num(l.size), floorCell(l.floor), num(l.age),
+      num(l.price), num(l.deposit), num(l.rentMonthly), L.STATUSES[l.status] || txt(l.status), txt(l.features),
+      txt(l.ownerName), txt(l.ownerPhone), txt(l.address), l.collabOpen ? 'بله' : '', dateOf(l.createdAt)
+    ]);
+  }
+  function clientRows(clients) {
+    return (clients || []).slice().sort(byNewest).map((c, i) => [
+      i + 1, txt(c.name), txt(c.phone), C.INTENTS[c.intent] || txt(c.intent), num(c.budgetMax), num(c.rentMax), txt(c.areas),
+      num(c.minSize), num(c.maxSize), txt(c.mustHaves), C.stageLabel(c.stage), c.nextFollowupDate ? dateOf(c.nextFollowupDate) : '',
+      c.lostReason ? (C.LOST_REASONS[c.lostReason] || txt(c.lostReason)) : '', dateOf(c.createdAt)
+    ]);
+  }
+  function buildSheets(listings, clients) {
+    return [
+      { name: 'فایل‌ها', rows: [LISTING_HEAD].concat(listingRows(listings)), widths: [6, 14, 22, 8, 9, 10, 18, 16, 18, 10, 30, 16, 14, 26, 10, 12] },
+      { name: 'مشتری‌ها', rows: [CLIENT_HEAD].concat(clientRows(clients)), widths: [6, 18, 14, 14, 20, 16, 24, 10, 10, 26, 14, 14, 16, 12] }
+    ];
+  }
+  /* CSV (پشتیبان بدون کتابخانه، وقتی آفلاین هستی): Excel با BOM فارسی را درست باز می‌کند */
+  function toCsv(rows) {
+    const cell = (v) => { const s = txt(v); return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+    return '\uFEFF' + rows.map((r) => r.map(cell).join(',')).join('\r\n');
+  }
+  /* نام فایل با تاریخ شمسی لاتین: Yane-backup-1405-09-15 */
+  function filename(now) {
+    const fa = U.faDateShort((now || new Date()).toISOString());
+    const latin = fa.replace(/[۰-۹]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/\//g, '-');
+    return 'Yane-backup-' + latin;
+  }
+  return { LISTING_HEAD, CLIENT_HEAD, buildSheets, toCsv, filename };
+})();
+
+if (typeof globalThis !== 'undefined') globalThis.BackupCore = BackupCore;
+if (typeof module !== 'undefined' && module.exports) module.exports = BackupCore;
