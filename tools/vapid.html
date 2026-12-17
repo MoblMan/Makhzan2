@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>ساخت کلید اعلان</title>
+<style>body{font-family:system-ui,Tahoma,sans-serif;margin:0;padding:20px;background:#f3eee2;color:#14302f}h1{font-size:20px}button{font:inherit;padding:12px 16px;border:0;border-radius:12px;background:#0f766e;color:#fff;width:100%;margin:8px 0}.k{background:#fff;border:1px solid #cfc6b0;border-radius:12px;padding:12px;margin:10px 0;word-break:break-all;direction:ltr;text-align:left;font-family:monospace;font-size:13px}b{display:block;direction:rtl;text-align:right;font-family:inherit;margin-bottom:6px}.w{color:#b42318}</style></head>
+<body><h1>ساخت کلید اعلان (VAPID)</h1>
+<p>کلیدها فقط روی همین گوشی ساخته می‌شوند و جایی فرستاده نمی‌شوند.</p>
+<button id="go">ساخت کلید</button>
+<div id="out" hidden>
+<div class="k"><b>کلید عمومی (Public)</b><span id="pub"></span></div><button data-c="pub">کپی کلید عمومی</button>
+<div class="k"><b class="w">کلید خصوصی (Private) — محرمانه؛ به هیچ‌کس نفرست</b><span id="prv"></span></div><button data-c="prv">کپی کلید خصوصی</button>
+</div>
+<script>
+const b64u=(buf)=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const un=(s)=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((s.length+3)%4)),c=>c.charCodeAt(0));
+document.getElementById('go').onclick=async()=>{
+  const kp=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},true,['sign','verify']);
+  const j=await crypto.subtle.exportKey('jwk',kp.privateKey);
+  const raw=new Uint8Array(65);raw[0]=4;raw.set(un(j.x),1);raw.set(un(j.y),33);
+  document.getElementById('pub').textContent=b64u(raw);
+  document.getElementById('prv').textContent=j.d;
+  document.getElementById('out').hidden=false;
+};
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=async()=>{
+  const t=document.getElementById(b.dataset.c).textContent;
+  try{await navigator.clipboard.writeText(t);b.textContent='کپی شد ✓';}catch(e){b.textContent='کپی نشد؛ متن را نگه‌دار و کپی کن';}
+});
+</script></body></html>
