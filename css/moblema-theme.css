@@ -1,0 +1,289 @@
+/* ============================================================
+   طرح «مهر روی کاغذ» — دفتر فروش مبلمان
+   بعد از style.css / compact.css / expo.css بارگذاری می‌شود و فقط روی body.expo-only اثر دارد.
+   رنگ‌ها: کاغذ کرم + سبز-آبی اپ؛ بدهی قرمز آجری، تسویه سبز. کمترین اندازه‌ی متن: ۱۳ پیکسل.
+   ============================================================ */
+body.expo-only {
+  --mb-paper: #f3eee2; --mb-paper2: #ece5d4; --mb-ink: #0b4f48; --mb-sub: #3a5c57;
+  --mb-teal: #0f766e; --mb-red: #b3321f; --mb-green: #166534;
+  --bg: #f3eee2; --muted: #3a5c57;
+  background: var(--mb-paper); color: var(--mb-ink);
+}
+
+/* ---------- هدر و منوی پایین ---------- */
+body.expo-only #topbar { background: var(--mb-paper); color: var(--mb-teal); box-shadow: none; border-bottom: 1.5px solid #d9cfb6; }
+body.expo-only #topbar-title, body.expo-only #topbar .tb-sub { color: var(--mb-teal); }
+body.expo-only #topbar .icon-btn, body.expo-only #topbar .topbar-user, body.expo-only #topbar .tb-icon { background: var(--mb-paper2); color: var(--mb-teal); }
+body.expo-only #topbar .icon-btn:active, body.expo-only #topbar .topbar-user:active { background: #e0d7c0; }
+body.expo-only .hm2-head { background: var(--mb-paper); color: var(--mb-teal); border-radius: 0; box-shadow: none; border-bottom: 1.5px solid #d9cfb6; position: sticky; top: 0; z-index: 30; margin-bottom: 0; }
+body.expo-only .hm2-date { color: var(--mb-sub); }
+body.expo-only .hm2-help { background: var(--mb-paper2); color: var(--mb-teal); border: 1.5px solid var(--mb-teal); }
+body.expo-only .hm2-avatar { background: var(--mb-teal); color: var(--mb-paper); border: 3px double var(--mb-paper); outline: 2px solid var(--mb-teal); }
+body.expo-only #screen-home .hh-tip { margin: 10px 0 12px; }
+body.expo-only #bottom-nav { background: var(--mb-paper); border-top: 2.5px solid var(--mb-teal); box-shadow: none; }
+body.expo-only #bottom-nav .bn-item { color: var(--mb-sub) !important; font-size: 13px; font-weight: 600; }
+body.expo-only[data-screen="home"] #bottom-nav .bn-item[data-bn="home"],
+body.expo-only[data-screen="customers"] #bottom-nav .bn-item[data-bn="customers"],
+body.expo-only[data-screen="sales"] #bottom-nav .bn-item[data-bn="sales"] { color: var(--mb-teal) !important; font-weight: 800; }
+body.expo-only #bottom-nav .bn-fab { background: var(--mb-teal); color: #fff; border: 5px solid var(--mb-paper); box-shadow: none; }
+
+/* دکمه‌های شناور قدیمی: «+» وسط منو و لوگوی مهری جایشان را گرفته‌اند */
+body.expo-only #screen-customers .rd-fab, body.expo-only #screen-sales .rd-fab, body.expo-only #hm2-want { display: none !important; }
+
+/* ---------- لوگوی مهری «ثبت سریع» ---------- */
+#mb-stamp { display: none; }
+body.expo-only[data-screen="home"] #mb-stamp, body.expo-only[data-screen="customers"] #mb-stamp, body.expo-only[data-screen="sales"] #mb-stamp {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
+  position: fixed; left: 14px; bottom: calc(90px + env(safe-area-inset-bottom)); z-index: 45;
+  width: 74px; height: 74px; padding: 0; border-radius: 50%; cursor: pointer;
+  border: 3.5px double var(--mb-teal); outline: 1.5px dashed var(--mb-teal); outline-offset: 3px;
+  background: var(--mb-paper); color: var(--mb-teal); transform: rotate(-8deg);
+  font: inherit; font-size: 13px; font-weight: 800; line-height: 1.15;
+}
+#mb-stamp:active { transform: rotate(-8deg) scale(.95); }
+
+/* ---------- کادر دوخت‌دار مشترک ---------- */
+body.expo-only .ex-cu, body.expo-only .mb-sale, body.expo-only .mb-plan, body.expo-only .hm2-list, body.expo-only .hm2-empty, body.expo-only .ex-card {
+  position: relative; overflow: hidden; background: var(--mb-paper); border: 2px solid var(--mb-teal); border-radius: 8px; box-shadow: none;
+}
+body.expo-only .ex-cu::after, body.expo-only .mb-sale::after, body.expo-only .mb-plan::after, body.expo-only .hm2-list::after, body.expo-only .hm2-empty::after {
+  content: ""; position: absolute; inset: 4px; border: 1.5px dashed var(--mb-teal); border-radius: 5px; opacity: .5; pointer-events: none;
+}
+body.expo-only .ex-cu::before, body.expo-only .mb-sale::before { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 6px; background: var(--fab, var(--mb-teal)); }
+body.expo-only .ex-av { flex: none; width: 46px; height: 46px; border-radius: 6px; border: 1.5px solid var(--mb-teal); background: var(--mb-paper2); color: var(--mb-teal); display: grid; place-items: center; font-size: 18px; font-weight: 800; }
+
+/* ---------- جستجو و تب‌ها ---------- */
+body.expo-only .lr-tools input { height: 46px; border: 2px solid var(--mb-teal); border-radius: 8px; background: var(--mb-paper); color: var(--mb-ink); font-size: 16px; box-shadow: none; }
+body.expo-only .seg2 { display: grid; grid-template-columns: 1fr 1fr; padding: 0; gap: 0; border: 2px solid var(--mb-teal); border-radius: 8px; overflow: hidden; background: var(--mb-paper); height: 48px; box-shadow: none; }
+body.expo-only .seg2 button { border: 0; border-radius: 0; background: transparent; color: var(--mb-sub); font-size: 16px; font-weight: 600; box-shadow: none; }
+body.expo-only .seg2 button.on { background: var(--mb-teal); color: var(--mb-paper); font-weight: 800; }
+
+/* ---------- مشتری‌ها ---------- */
+body.expo-only .ex-cu-list { gap: 10px; }
+body.expo-only .ex-cu { padding: 8px 22px 8px 12px; gap: 10px; min-height: 66px; }
+body.expo-only .ex-cu-m b { font-size: 18px; font-weight: 800; color: var(--mb-ink); }
+body.expo-only .ex-cu-s { font-size: 13.5px; color: var(--mb-sub); }
+body.expo-only .ex-cu-s.bad { color: var(--mb-red); font-weight: 700; }
+body.expo-only .ex-cu-l { flex: none; text-align: start; }
+.mb-amt { font-size: 21px; font-weight: 800; color: var(--mb-red); white-space: nowrap; }
+.mb-ok { display: inline-block; font-size: 15px; font-weight: 800; color: var(--mb-green); border: 3px double var(--mb-green); border-radius: 4px; padding: 0 10px; line-height: 1.5; transform: rotate(-5deg); }
+
+/* ---------- فروش‌ها ---------- */
+body.expo-only .ex-sales-list { display: flex; flex-direction: column; gap: 10px; }
+body.expo-only .ex-order.mb-sale { border: 2px solid var(--mb-teal); display: block; width: 100%; padding: 12px 14px 11px 22px; text-align: start; font: inherit; color: inherit; cursor: pointer; gap: 0; }
+.mb-sale-h { display: flex; align-items: center; gap: 10px; }
+.mb-sale-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.mb-sale-t b { font-size: 18px; font-weight: 800; color: var(--mb-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mb-sale-h .ex-pill { flex: none; }
+body.expo-only .mb-sale .ex-order-c { font-size: 13.5px; color: var(--mb-sub); }
+body.expo-only .mb-sale .ex-pill { border: 1.5px solid var(--mb-teal); border-radius: 5px; background: var(--mb-paper2); color: var(--mb-ink); font-size: 13px; font-weight: 700; padding: 1px 9px; }
+.mb-pb { display: block; height: 10px; margin: 10px 0 9px; border: 1.5px solid var(--mb-teal); border-radius: 3px; background: var(--mb-paper2); overflow: hidden; }
+.mb-pb i { display: block; height: 100%; background: var(--mb-teal); float: right; }
+.mb-tri { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: end; gap: 6px; }
+.mb-tri > span { display: flex; flex-direction: column; min-width: 0; }
+.mb-tri em { font-style: normal; font-size: 13px; color: var(--mb-sub); }
+.mb-tri b { font-size: 15px; font-weight: 800; color: var(--mb-ink); line-height: 1.4; }
+.mb-tri b.ok { color: var(--mb-green); }
+.mb-tri b.mb-rem { color: var(--mb-red); border: 3px double var(--mb-red); border-radius: 4px; padding: 0 7px; align-self: flex-start; transform: rotate(-3deg); }
+.mb-nomoney { display: block; margin-top: 8px; font-size: 14px; color: var(--mb-sub); }
+
+/* ---------- صفحه‌ی مشتری و سفارش‌ها ---------- */
+body.expo-only .ex-order { background: var(--mb-paper); border: 1.5px solid var(--mb-teal); border-radius: 8px; }
+body.expo-only .ex-ml.bad { color: var(--mb-red); } body.expo-only .ex-ml.ok { color: var(--mb-green); }
+body.expo-only .ex-bal { color: var(--mb-red); }
+body.expo-only .ex-pill.bad { background: #f8e0db; color: var(--mb-red); }
+
+/* ---------- صفحه‌ی خانه: برنامه‌ی امروز ---------- */
+#mb-home { display: none; }
+body.expo-only #mb-home { display: contents; }
+.mb-plan { padding: 8px 14px 6px 14px; margin-bottom: 12px; }
+.mb-plan-h { display: flex; align-items: center; gap: 10px; min-height: 38px; }
+.mb-plan-h b { flex: 1; font-size: 18px; font-weight: 800; }
+.mb-plan-h span { font-size: 14px; font-weight: 700; color: var(--mb-sub); }
+.mb-plan-h button { border: 0; border-bottom: 1.5px solid var(--mb-sub); background: none; padding: 2px 0; font: inherit; font-size: 14px; color: var(--mb-sub); cursor: pointer; }
+.mb-pr { display: flex; align-items: center; gap: 12px; min-height: 58px; border-top: 1.5px dashed rgba(15, 118, 110, .45); position: relative; z-index: 1; }
+.mb-cb { flex: none; width: 28px; height: 28px; border: 2.5px solid var(--mb-teal); border-radius: 5px; background: var(--mb-paper); color: var(--mb-paper); display: grid; place-items: center; padding: 0; cursor: pointer; }
+.mb-cb.on { background: var(--mb-teal); }
+.mb-pt { flex: 1; min-width: 0; font-size: 17px; font-weight: 800; color: var(--mb-ink); }
+.mb-pr.done .mb-pt { text-decoration: line-through; color: #5f7f7a; font-weight: 600; }
+.mb-chip { flex: none; font-size: 13px; font-weight: 700; border: 1.5px solid var(--mb-teal); border-radius: 5px; background: var(--mb-paper2); padding: 0 9px; line-height: 1.8; }
+.mb-pr.done .mb-chip { opacity: .6; }
+.mb-none { padding: 12px 0 14px; border-top: 1.5px dashed rgba(15, 118, 110, .45); font-size: 15px; color: var(--mb-sub); position: relative; z-index: 1; }
+
+body.expo-only .hm2-list { margin-bottom: 12px; }
+body.expo-only .hm2-row { border-bottom: 1.5px dashed rgba(15, 118, 110, .45); position: relative; z-index: 1; }
+body.expo-only .hm2-ic { border-radius: 6px; border: 1.5px solid var(--mb-teal); background: var(--mb-paper2); color: var(--mb-teal); }
+body.expo-only .hm2-ic.red { color: var(--mb-red); border-color: var(--mb-red); }
+body.expo-only .hm2-t { font-size: 17px; color: var(--mb-ink); }
+body.expo-only .hm2-s { font-size: 13.5px; color: var(--mb-sub); }
+body.expo-only .hm2-act { background: var(--mb-paper2); border: 1.5px solid var(--mb-teal); color: var(--mb-teal); border-radius: 8px; }
+body.expo-only .hm2-call { background: var(--mb-teal); box-shadow: none; border-radius: 8px; }
+body.expo-only .hm2-sec-t b { font-size: 17px; color: var(--mb-ink); }
+body.expo-only .hm2-chip { font-size: 13px; border-radius: 5px; border: 1.5px solid currentColor; background: var(--mb-paper2); }
+body.expo-only .hm2-chip.bad { color: var(--mb-red); } body.expo-only .hm2-chip.ok { color: var(--mb-green); }
+body.expo-only .hm2-sec > button { color: var(--mb-sub); font-size: 14px; }
+body.expo-only .hm2-empty { background: var(--mb-paper); }
+body.expo-only .hm2-empty b { font-size: 16px; color: var(--mb-ink); } body.expo-only .hm2-empty span { font-size: 13.5px; color: var(--mb-sub); }
+body.expo-only #screen-home { padding-bottom: 150px; }
+
+/* ---------- صفحه‌ی خانه: فشرده؛ با ۴ برنامه و ۵ قول آخرین ردیف دقیقاً بالای لوگوی «ثبت سریع» می‌ایستد ---------- */
+body.expo-only #screen-home {
+  --mb-pm: clamp(44px, calc((100dvh - var(--mb-head-h, 60px) - 270px - env(safe-area-inset-bottom, 0px)) / 8.36), 58px);
+  --mb-pp: calc(var(--mb-pm) * .84);
+  padding-bottom: calc(176px + env(safe-area-inset-bottom, 0px));
+}
+body.expo-only .hm2-head { padding: calc(8px + env(safe-area-inset-top, 0px)) 14px 8px; }
+body.expo-only .hm2-greet { font-size: 19px; line-height: 1.3; }
+body.expo-only .hm2-date { font-size: 13px; margin-top: 0; line-height: 1.2; }
+body.expo-only .hm2-help { height: 30px; padding: 0 12px; font-size: 13px; }
+body.expo-only .hm2-help svg { width: 16px; height: 16px; }
+body.expo-only .hm2-avatar { width: 36px; height: 36px; font-size: 15px; }
+body.expo-only #mb-home .mb-plan { margin-top: 10px; }
+body.expo-only .mb-plan, body.expo-only .mb-pcard { padding: 0 12px; margin-bottom: 8px; border-radius: 8px; }
+body.expo-only .mb-plan::after, body.expo-only .mb-pcard::after { inset: 3px; border-radius: 5px; }
+body.expo-only .mb-plan-h, body.expo-only .mb-ch { display: flex; align-items: center; gap: 8px; height: 30px; min-height: 30px; position: relative; z-index: 1; }
+body.expo-only .mb-plan-h b, body.expo-only .mb-ch b { font-size: 15px; font-weight: 800; flex: none; }
+body.expo-only .mb-plan-h span { flex: 1; text-align: end; font-size: 13px; }
+body.expo-only .mb-plan-h button, body.expo-only .mb-ch > button { margin-inline-start: auto; border: 0; background: none; padding: 0; font: inherit; font-size: 13px; font-weight: 700; color: var(--mb-sub); cursor: pointer; }
+body.expo-only .mb-pr { min-height: var(--mb-pp); gap: 10px; }
+body.expo-only .mb-cb { position: relative; width: 22px; height: 22px; border-width: 2.5px; border-radius: 5px; }
+body.expo-only .mb-cb::before { content: ""; position: absolute; inset: -9px; }
+body.expo-only .mb-pt { font-size: 15px; line-height: 1.3; }
+body.expo-only .mb-chip { font-size: 13px; line-height: 1.6; padding: 0 8px; }
+body.expo-only .mb-none { padding: 8px 0 10px; font-size: 13px; }
+body.expo-only .mb-pcard .hm2-chip { font-size: 13px; padding: 0 7px; line-height: 1.5; }
+body.expo-only .mb-prow { min-height: var(--mb-pm); gap: 10px; padding: 0; border-bottom: 0; border-top: 1.5px dashed rgba(15, 118, 110, .45); }
+body.expo-only .mb-prow .hm2-t { font-size: 15px; line-height: 1.3; }
+body.expo-only .mb-prow .hm2-s { font-size: 13px; margin-top: 0; line-height: 1.25; }
+body.expo-only .mb-dots { flex: none; width: 32px; height: 32px; padding: 0; border: 0; background: none; color: var(--mb-sub); display: grid; place-items: center; cursor: pointer; }
+body.expo-only .mb-dots svg { width: 22px; height: 22px; }
+
+/* ============================================================
+   لایه‌ی دوم: نسخه‌ی ظریف برای کل اپ (مشتری‌ها، فروش‌ها، «+»، «بیشتر»، دکمه‌ها، شیت‌ها، پنجره‌ها، فرم‌ها، برنامه‌ی روزانه)
+   صفحه‌ی خانه و سربرگ‌ها دست‌نخورده می‌مانند.
+   ============================================================ */
+body.expo-only {
+  --mb-paper: #f3eee2; --mb-paper2: #ece5d4; --mb-ink: #0b4f48; --mb-sub: #3a5c57;
+  --mb-teal: #0f766e; --mb-red: #b3321f; --mb-green: #166534; --mb-line: rgba(15, 118, 110, .4);
+  --bg: #f3eee2; --card: #f3eee2; --ink: #0b4f48; --muted: #3a5c57; --line: rgba(15, 118, 110, .4);
+  --brand: #0f766e; --brand-dark: #0f766e; --brand-soft: #ece5d4;
+  --danger: #b3321f; --danger-soft: #f8e0db; --ok: #166534; --ok-soft: #e3ecdf;
+  --radius: 10px; --shadow: none;
+  background: var(--mb-paper); color: var(--mb-ink);
+}
+
+/* ---------- کادر دوخت‌دار مشترک ---------- */
+body.expo-only .ex-cu, body.expo-only .mb-sale, body.expo-only .ex-card,
+body.expo-only .dp-card, body.expo-only .set-card, body.expo-only .home-card {
+  position: relative; overflow: hidden; background: var(--mb-paper); border: 1.5px solid var(--mb-teal); border-radius: 10px; box-shadow: none;
+}
+body.expo-only .ex-cu::after, body.expo-only .mb-sale::after {
+  content: ""; position: absolute; inset: 3px; border: 1px dashed var(--mb-teal); border-radius: 8px; opacity: .32; pointer-events: none;
+}
+body.expo-only .ex-cu::before, body.expo-only .mb-sale::before { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 4px; background: var(--fab, var(--mb-teal)); }
+body.expo-only .ex-av { flex: none; width: 40px; height: 40px; border-radius: 8px; border: 1px solid var(--mb-teal); background: transparent; color: var(--mb-teal); display: grid; place-items: center; font-size: 17px; font-weight: 500; }
+body.expo-only .ex-av svg { width: 30px; height: auto; }
+
+/* ---------- جستجو، تب‌ها ---------- */
+body.expo-only .lr-tools input, body.expo-only .search-box { height: 42px; border: 1.5px solid var(--mb-teal); border-radius: 10px; background: var(--mb-paper); color: var(--mb-ink); font-size: 15px; box-shadow: none; }
+body.expo-only .search-box input { border: 0; box-shadow: none; background: transparent; }
+body.expo-only .seg2 { display: grid; grid-template-columns: 1fr 1fr; padding: 0; gap: 0; border: 1.5px solid var(--mb-teal); border-radius: 10px; overflow: hidden; background: var(--mb-paper); height: 42px; box-shadow: none; }
+body.expo-only .seg2 button { border: 0; border-radius: 0; background: transparent; color: var(--mb-sub); font-size: 15px; font-weight: 500; box-shadow: none; }
+body.expo-only .seg2 button.on { background: var(--mb-teal); color: var(--mb-paper); }
+body.expo-only .chip, body.expo-only .ex-chip { border: 1px solid var(--mb-teal); border-radius: 6px; background: transparent; color: var(--mb-sub); font-weight: 500; box-shadow: none; }
+body.expo-only .chip.on, body.expo-only .ex-chip.on { background: var(--mb-teal); color: var(--mb-paper); }
+
+/* ---------- مشتری‌ها ---------- */
+body.expo-only .ex-cu-list { gap: 8px; }
+body.expo-only .ex-cu { padding: 6px 18px 6px 12px; gap: 10px; min-height: 0; }
+body.expo-only .ex-cu-m b { font-size: 17px; font-weight: 500; color: var(--mb-ink); }
+body.expo-only .ex-cu-s { font-size: 13px; color: var(--mb-sub); }
+body.expo-only .ex-cu-s.bad { color: var(--mb-red); font-weight: 500; }
+body.expo-only .ex-cu-l { flex: none; text-align: start; }
+.mb-amt { font-size: 17px; font-weight: 500; color: var(--mb-red); white-space: nowrap; }
+.mb-ok { display: inline-block; font-size: 14px; font-weight: 500; color: var(--mb-green); border: 2px double var(--mb-green); border-radius: 4px; padding: 0 9px; line-height: 1.5; transform: rotate(-4deg); }
+
+/* ---------- فروش‌ها ---------- */
+body.expo-only .ex-sales-list { display: flex; flex-direction: column; gap: 8px; }
+body.expo-only .ex-order.mb-sale { border: 1.5px solid var(--mb-teal); display: block; width: 100%; padding: 11px 14px 10px 20px; text-align: start; font: inherit; color: inherit; cursor: pointer; gap: 0; }
+.mb-sale-h { display: flex; align-items: center; gap: 10px; }
+.mb-sale-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.mb-sale-t b { font-size: 17px; font-weight: 500; color: var(--mb-ink); line-height: 1.35; }
+.mb-sale-h .ex-pill { flex: none; }
+body.expo-only .mb-sale .ex-order-c { font-size: 13px; color: var(--mb-sub); }
+body.expo-only .mb-sale .ex-pill, body.expo-only .ex-pill { border: 1px solid var(--mb-teal); border-radius: 4px; background: transparent; color: var(--mb-ink); font-size: 12.5px; font-weight: 500; padding: 0 8px; line-height: 1.7; }
+body.expo-only .ex-pill.bad { border-color: var(--mb-red); color: var(--mb-red); background: transparent; }
+.mb-pb { display: block; height: 6px; margin: 9px 0 8px; border: 1px solid var(--mb-teal); border-radius: 4px; background: transparent; overflow: hidden; }
+.mb-pb i { display: block; height: 100%; background: var(--mb-teal); float: right; }
+.mb-tri { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: end; gap: 6px; }
+.mb-tri > span { display: flex; flex-direction: column; min-width: 0; }
+.mb-tri em { font-style: normal; font-size: 12.5px; color: var(--mb-sub); }
+.mb-tri b { font-size: 15px; font-weight: 500; color: var(--mb-ink); line-height: 1.4; }
+.mb-tri b.ok { color: var(--mb-green); }
+.mb-tri b.mb-rem { color: var(--mb-red); border: 2px double var(--mb-red); border-radius: 4px; padding: 0 7px; align-self: flex-start; transform: rotate(-2deg); }
+.mb-nomoney { display: block; margin-top: 8px; font-size: 13px; color: var(--mb-sub); }
+
+/* ---------- صفحه‌ی مشتری ---------- */
+body.expo-only .ex-order { background: var(--mb-paper); border: 1.5px solid var(--mb-teal); border-radius: 10px; box-shadow: none; }
+body.expo-only .ex-ml.bad { color: var(--mb-red); } body.expo-only .ex-ml.ok { color: var(--mb-green); }
+body.expo-only .ex-bal { color: var(--mb-red); }
+body.expo-only .ex-btn, body.expo-only .ex-add { border-radius: 10px; box-shadow: none; font-weight: 500; }
+body.expo-only .ex-sec-h b, body.expo-only .ex-head-n b { font-weight: 500; }
+
+/* ---------- «+» و «بیشتر» ---------- */
+body.expo-only .hm2-back { background: rgba(7, 31, 30, .5); }
+body.expo-only .hm2-panel { background: var(--mb-paper); border-radius: 16px 16px 0 0; border-top: 1.5px solid var(--mb-teal); box-shadow: none; padding-top: 8px; }
+body.expo-only .hm2-grab { width: 38px; height: 4px; background: var(--mb-teal); opacity: .35; margin-bottom: 14px; }
+body.expo-only .hm2-addh { font-size: 19px; font-weight: 500; color: var(--mb-ink); }
+body.expo-only .hm2-adds { font-size: 13px; color: var(--mb-sub); }
+body.expo-only .hm2-tiles { gap: 8px; }
+body.expo-only .hm2-tile { background: var(--mb-paper) !important; box-shadow: none !important; border: 1.5px solid var(--mb-teal); border-radius: 10px; color: var(--mb-ink); padding: 14px 6px 12px; position: relative; overflow: hidden; }
+body.expo-only .hm2-tile::after { content: ""; position: absolute; inset: 3px; border: 1px dashed var(--mb-teal); border-radius: 8px; opacity: .32; pointer-events: none; }
+body.expo-only .hm2-tile .ti { width: 44px; height: 44px; border-radius: 8px; border: 1px solid var(--mb-teal); background: transparent; color: var(--mb-teal); margin-bottom: 8px; }
+body.expo-only .hm2-tile b { font-size: 15.5px; font-weight: 500; }
+body.expo-only .hm2-tile .s { font-size: 12.5px; opacity: 1; color: var(--mb-sub); }
+body.expo-only .hm2-gt2 { font-size: 14px; font-weight: 500; color: var(--mb-sub) !important; margin: 2px 2px 8px; }
+body.expo-only .hm2-gt2::before { width: 3px; height: 14px; background: var(--mb-teal); }
+body.expo-only .hm2-mlist { background: var(--mb-paper); border: 1.5px solid var(--mb-teal); border-radius: 10px; margin-bottom: 14px; position: relative; }
+body.expo-only .hm2-mrow { border-bottom: 1px dashed var(--mb-line); color: var(--mb-ink); }
+body.expo-only .hm2-mrow:active { background: var(--mb-paper2); }
+body.expo-only .hm2-mrow .hm2-mi { width: 40px; height: 40px; border-radius: 8px; border: 1px solid var(--mb-teal); background: transparent !important; color: var(--mb-teal) !important; }
+body.expo-only .hm2-mrow .hm2-main b { font-weight: 500; font-size: 16px; color: var(--mb-ink); }
+body.expo-only .hm2-mrow .hm2-main > span { font-size: 13px; color: var(--mb-sub); }
+
+/* ---------- دکمه‌ها، شیت‌ها، پنجره‌ها، فرم‌ها ---------- */
+body.expo-only .btn { border-radius: 10px; box-shadow: none; font-weight: 500; min-height: 44px; }
+body.expo-only .btn-primary { background: var(--mb-teal); color: var(--mb-paper); box-shadow: none; }
+body.expo-only .btn-ghost { background: transparent; color: var(--mb-teal); border: 1.5px solid var(--mb-teal); box-shadow: none; }
+body.expo-only .btn-danger, body.expo-only .dialog .btn-danger { background: var(--mb-red); color: #fff; box-shadow: none; }
+body.expo-only .sheet { background: var(--mb-paper); border-radius: 16px 16px 0 0; border-top: 1.5px solid var(--mb-teal); box-shadow: none; }
+body.expo-only .sheet-handle { background: var(--mb-teal); opacity: .35; height: 4px; }
+body.expo-only .sheet-title { font-weight: 500; font-size: 17px; color: var(--mb-ink); }
+body.expo-only .dialog { background: var(--mb-paper); border: 1.5px solid var(--mb-teal); border-radius: 12px; box-shadow: none; }
+body.expo-only .dialog-title { font-weight: 500; color: var(--mb-ink); } body.expo-only .dialog-msg { color: var(--mb-sub); font-size: 13.5px; }
+body.expo-only .dialog-ico { border-radius: 10px; border: 1px solid currentColor; background: transparent !important; }
+body.expo-only .dialog .btn-ghost { background: transparent; color: var(--mb-teal); border: 1.5px solid var(--mb-teal); }
+body.expo-only .dialog .btn-primary { box-shadow: none; }
+body.expo-only .dialog-input, body.expo-only .sheet input:not([type=checkbox]):not([type=radio]), body.expo-only .sheet textarea, body.expo-only .sheet select,
+body.expo-only .ex-q textarea, body.expo-only .dp-compose textarea, body.expo-only .lg-in {
+  border: 1.5px solid var(--mb-teal); border-radius: 10px; background: var(--mb-paper); color: var(--mb-ink); box-shadow: none; font-size: 15px;
+}
+body.expo-only input:focus-visible, body.expo-only textarea:focus-visible, body.expo-only select:focus-visible { outline: 2px solid rgba(15, 118, 110, .35); outline-offset: 1px; }
+body.expo-only .toast { background: var(--mb-ink); color: var(--mb-paper); border-radius: 10px; box-shadow: none; font-weight: 400; }
+body.expo-only .toast.error { background: var(--mb-red); } body.expo-only .toast.success { background: var(--mb-green); }
+body.expo-only .info-note { background: var(--mb-paper2); border: 1px solid var(--mb-line); border-radius: 10px; color: var(--mb-sub); }
+body.expo-only .empty-state { color: var(--mb-sub); }
+body.expo-only .set-row, body.expo-only .set-title { color: var(--mb-ink); }
+body.expo-only .set-title { font-weight: 500; font-size: 15px; }
+
+/* ---------- برنامه‌ی روزانه ---------- */
+body.expo-only .dp-card { padding: 12px; margin-bottom: 10px; }
+body.expo-only .dp-task { background: var(--mb-paper); border: 1.5px solid var(--mb-teal); border-radius: 10px; box-shadow: none; }
+body.expo-only .dp-check { border: 1.5px solid var(--mb-teal); border-radius: 6px; background: var(--mb-paper); }
+body.expo-only .dp-task.is-done .dp-check { background: var(--mb-teal); border-color: var(--mb-teal); color: var(--mb-paper); }
+body.expo-only .dp-title { font-weight: 500; color: var(--mb-ink); }
+body.expo-only .dp-chip, body.expo-only .dp-time, body.expo-only .dp-date { border: 1px solid var(--mb-teal); border-radius: 4px; background: transparent; color: var(--mb-ink); font-weight: 500; }
+body.expo-only .dp-compose-h, body.expo-only .dp-sec-h { font-weight: 500; color: var(--mb-ink); }
+
+/* عنوان فروش بلند است؟ در چند خط ادامه پیدا کند، بریده نشود */
+body.expo-only .mb-sale .mb-sale-t b { white-space: normal; overflow: visible; text-overflow: clip; display: block; }
