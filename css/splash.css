@@ -1,0 +1,25 @@
+/* صفحه‌ی ورودی متحرک «مبلما» — مبل ۳بعدی چرخان + نام برند */
+#mb-splash {
+  position: fixed; inset: 0; z-index: 99999;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 50% 36%, #39a199 0%, #1f6b69 50%, #0d3a3c 100%);
+  opacity: 1; transition: opacity .55s ease;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+#mb-splash.sp-hide { opacity: 0; pointer-events: none; }
+#mb-splash .sp-inner { display: flex; flex-direction: column; align-items: center; width: 100%; direction: ltr; }
+#mb-splash .sp-sofa { display: block; width: min(94vw, 460px); height: auto; aspect-ratio: 480 / 440; }
+#mb-splash .sp-line { width: 64px; height: 2px; margin: 6px 0 18px; background: #e6b84f; transform-origin: center; animation: sp-line .7s .15s ease both; }
+#mb-splash .sp-word {
+  font-family: 'Cinzel', 'Trajan Pro', 'Times New Roman', serif; font-weight: 600;
+  font-size: clamp(30px, 10vw, 44px); line-height: 1.2; white-space: nowrap;
+  letter-spacing: .1em; padding-left: .1em; color: #fff4e0;
+  animation: sp-word .8s .3s ease both;
+}
+#mb-splash .sp-word .g { color: #e6b84f; }
+#mb-splash .sp-word .ap { position: relative; top: -.08em; margin: 0 .03em 0 .01em; }
+@keyframes sp-line { from { transform: scaleX(0); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }
+@keyframes sp-word { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  #mb-splash .sp-line, #mb-splash .sp-word { animation: none; }
+}
