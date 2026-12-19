@@ -1,0 +1,105 @@
+/* ============================================================
+   دفتر فروش نمایشگاه — مشتری‌ها، صفحه‌ی مشتری، فروش‌ها، فرم‌ها، ثبت سریع
+   بعد از style.css و compact.css بارگذاری می‌شود. کمترین اندازه‌ی متن: ۱۳ پیکسل.
+   ============================================================ */
+
+/* ---------- منوی پایین روی صفحه‌های اصلی ---------- */
+body.expo-only[data-screen="customers"] #bottom-nav, body.expo-only[data-screen="sales"] #bottom-nav { display: flex; }
+body.expo-only #screen-customers, body.expo-only #screen-sales { padding-bottom: 100px; }
+body.expo-only #bottom-nav .bn-item { font-size: 12px; }
+body.expo-only #bottom-nav .bn-item[data-bn="home"], body.expo-only #bottom-nav .bn-item[data-bn="customers"], body.expo-only #bottom-nav .bn-item[data-bn="sales"] { color: #7b8798; font-weight: 600; }
+body.expo-only #bottom-nav .bn-item[data-bn="home"]::before, body.expo-only #bottom-nav .bn-item[data-bn="customers"]::before, body.expo-only #bottom-nav .bn-item[data-bn="sales"]::before { display: none; }
+body.expo-only[data-screen="home"] #bottom-nav .bn-item[data-bn="home"], body.expo-only[data-screen="customers"] #bottom-nav .bn-item[data-bn="customers"], body.expo-only[data-screen="sales"] #bottom-nav .bn-item[data-bn="sales"] { color: var(--brand-dark); font-weight: 800; }
+body.expo-only[data-screen="home"] #bottom-nav .bn-item[data-bn="home"]::before, body.expo-only[data-screen="customers"] #bottom-nav .bn-item[data-bn="customers"]::before, body.expo-only[data-screen="sales"] #bottom-nav .bn-item[data-bn="sales"]::before { display: block; content: ''; position: absolute; top: 0; width: 26px; height: 3px; border-radius: 0 0 3px 3px; background: var(--brand-dark); }
+body.expo-only #screen-customers .rd-fab, body.expo-only #screen-sales .rd-fab { bottom: calc(92px + env(safe-area-inset-bottom)); }
+
+/* ---------- ردیف قول (صفحه‌ی مشتری) ---------- */
+.ex-list { background: var(--card); border: .5px solid var(--line); border-radius: 18px; overflow: hidden; }
+.ex-list.flat { border: 0; border-radius: 0; background: none; }
+.ex-row { display: flex; align-items: center; gap: 10px; padding: 12px 6px; border-bottom: .5px solid var(--line); }
+.ex-row:last-child { border-bottom: 0; }
+.ex-bar { flex: none; width: 4px; align-self: stretch; min-height: 40px; border-radius: 4px; background: #94a3b8; }
+.ex-bar.bad { background: #e11d48; } .ex-bar.warn { background: #f59e0b; } .ex-bar.info { background: #0ea5e9; } .ex-bar.ok { background: #16a34a; }
+.ex-main { flex: 1; min-width: 0; }
+.ex-name { font-size: 16px; font-weight: 800; }
+.ex-text { font-size: 15px; line-height: 1.6; }
+.ex-due { font-size: 13px; color: var(--muted); }
+.ex-due.bad { color: #e11d48; } .ex-due.warn { color: #b45309; } .ex-due.ok { color: #15803d; }
+.ex-acts { flex: none; display: flex; gap: 6px; }
+.ex-act { width: 42px; height: 42px; border: 0; border-radius: 13px; background: #eef1f6; color: #475569; display: grid; place-items: center; cursor: pointer; font: inherit; font-size: 18px; }
+.ex-act.wa { background: #d1fae5; color: #047857; }
+
+/* ---------- مشتری‌ها ---------- */
+.ex-cu-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.ex-cu { display: flex; align-items: center; gap: 10px; background: var(--card); border: .5px solid var(--line); border-radius: 18px; padding: 12px; width: 100%; text-align: start; font: inherit; color: inherit; cursor: pointer; }
+.ex-av { flex: none; width: 42px; height: 42px; border-radius: 50%; background: #e4e6ff; color: #4538c9; display: grid; place-items: center; font-size: 18px; font-weight: 800; }
+.ex-av.big { width: 52px; height: 52px; font-size: 22px; }
+.ex-cu-m { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ex-cu-m b { font-size: 16px; font-weight: 800; }
+.ex-cu-s { font-size: 13px; color: var(--muted); }
+.ex-pill { flex: none; font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #eef1f6; color: #475569; white-space: nowrap; }
+.ex-pill.bad { background: #fce7e4; color: #b3261e; } .ex-pill.warn { background: #fdf0cc; color: #9a5b00; } .ex-pill.ok { background: #e3f5f0; color: #0f7b6c; } .ex-pill.info { background: #dbeafe; color: #1d4ed8; }
+
+/* ---------- صفحه‌ی مشتری ---------- */
+#cust-detail { display: flex; flex-direction: column; gap: 10px; padding-bottom: 24px; }
+.ex-card { background: var(--card); border: .5px solid var(--line); border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.ex-head-t { display: flex; align-items: center; gap: 12px; }
+.ex-head-n { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.ex-head-n b { font-size: 20px; font-weight: 800; }
+.ex-head-n span { font-size: 14px; color: var(--muted); }
+.ex-link { border: 0; background: none; font: inherit; font-size: 14px; font-weight: 800; color: var(--brand-dark); cursor: pointer; padding: 6px 4px; }
+.ex-btns { display: flex; gap: 8px; }
+.ex-btn { flex: 1; min-height: 46px; border: 1.5px solid var(--ink); border-radius: 14px; background: transparent; color: var(--ink); font: inherit; font-size: 15px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; }
+.ex-btn.wa { background: #047857; border-color: #047857; color: #fff; }
+.ex-note { font-size: 14px; line-height: 1.8; background: var(--bg); border-radius: 12px; padding: 8px 12px; }
+.ex-bal { font-size: 14px; color: #b3261e; }
+.ex-two { display: flex; gap: 8px; }
+.ex-add { flex: 1; min-height: 50px; border: 0; border-radius: 16px; background: var(--brand-dark); color: #fff; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
+.ex-add.alt { background: var(--ink); }
+.ex-sec-h { display: flex; justify-content: space-between; align-items: baseline; }
+.ex-sec-h b { font-size: 17px; font-weight: 800; }
+.ex-sub { font-size: 13px; color: var(--muted); }
+.ex-none { font-size: 14px; color: var(--muted); padding: 6px 2px; }
+.ex-order { display: flex; flex-direction: column; gap: 4px; width: 100%; text-align: start; border: 1px solid var(--line); border-radius: 16px; background: var(--card); padding: 12px; font: inherit; color: inherit; cursor: pointer; }
+.ex-order.card { margin-bottom: 8px; }
+.ex-order-h { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.ex-order-h b { font-size: 16px; font-weight: 800; }
+.ex-order-c { font-size: 14px; color: var(--muted); }
+.ex-order-m { display: flex; flex-direction: column; gap: 1px; font-size: 14px; color: var(--ink); line-height: 1.7; }
+.ex-ml.bad { color: #e11d48; font-weight: 700; } .ex-ml.ok { color: #15803d; font-weight: 700; }
+.ex-sales-list { margin-top: 10px; }
+.ex-done > summary { cursor: pointer; font-size: 15px; font-weight: 800; color: var(--muted); list-style: none; }
+.ex-done > summary::-webkit-details-marker { display: none; }
+.ex-del { align-self: center; border: 0; background: none; font: inherit; font-size: 14px; color: #b3261e; text-decoration: underline; padding: 10px; cursor: pointer; margin-top: 6px; }
+.ex-empty { text-align: center; padding: 20px 10px; color: var(--muted); }
+.ex-empty b { display: block; font-size: 17px; color: var(--ink); margin-bottom: 4px; }
+
+/* ---------- فرم‌ها ---------- */
+.ex-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.ex-chip { min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
+.ex-chip.on { background: var(--brand-dark); border-color: var(--brand-dark); color: #fff; font-weight: 700; }
+.ex-dp-in { margin-top: 8px; width: 100%; }
+.ex-dp-l { margin-top: 6px; font-size: 14px; color: var(--muted); min-height: 20px; }
+.ex-dp-l.bad { color: #e11d48; } .ex-dp-l.warn { color: #b45309; } .ex-dp-l.info { color: #1d4ed8; }
+.ex-hint { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.ex-menu { display: flex; flex-direction: column; gap: 8px; }
+.ex-menu-t { font-size: 15px; color: var(--muted); line-height: 1.7; padding: 0 2px 4px; }
+.ex-menu button { min-height: 52px; border: 1px solid var(--line); border-radius: 14px; background: #fff; font: inherit; font-size: 16px; font-weight: 700; color: var(--ink); cursor: pointer; text-align: start; padding: 0 14px; }
+.ex-menu button.bad { color: #b3261e; }
+.td-undo { display: flex; align-items: center; gap: 12px; }
+.td-undo button { border: 0; background: none; color: #fff; font: inherit; font-weight: 800; text-decoration: underline; cursor: pointer; }
+
+/* ---------- ثبت سریع ---------- */
+.ex-q { display: flex; flex-direction: column; gap: 10px; }
+.ex-q-h { font-size: 14px; color: var(--muted); line-height: 1.8; }
+.ex-q-row { display: flex; gap: 8px; align-items: stretch; }
+.ex-q-row textarea { flex: 1; min-width: 0; min-height: 76px; border: 1px solid var(--line); border-radius: 16px; padding: 10px 12px; font: inherit; font-size: 15px; resize: none; background: #fff; }
+.ex-qm { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 64px; border: 0; border-radius: 16px; background: var(--brand-dark); color: #fff; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+.ex-qm[hidden] { display: none; }
+.ex-qm.is-listening { background: var(--danger); }
+.ex-qs { font-size: 13px; color: var(--muted); }
+.ex-qs:empty { display: none; }
+.ex-q-btns { display: flex; gap: 8px; }
+.ex-q-btns .btn { flex: 1; min-height: 46px; }
+.ex-pv { background: var(--bg); border-radius: 16px; padding: 10px; display: flex; flex-direction: column; gap: 4px; }
+.ex-ck { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; line-height: 1.7; padding: 4px 2px; }
