@@ -1,0 +1,59 @@
+/* برنامه روزانه — طرح فشرده با بخش‌های جدا از هم: ورودی، ۵ روز، نوار هشدار، کارها */
+body.expo-only .dp-compose { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; padding: 6px 8px; background: #fffdf7; border: 1.5px solid var(--mb-teal, #0f766e); border-radius: 18px; box-shadow: none; }
+body.expo-only .dp-compose-h { display: none; }
+body.expo-only .dp-compose .mic-field { flex: 1; min-width: 0; }
+body.expo-only .dp-compose textarea { height: 44px; min-height: 44px; max-height: 150px; padding: 11px 12px; padding-inline-end: 50px; border: 0; background: transparent; font-size: 14px; line-height: 1.7; resize: none; transition: height .15s ease; }
+body.expo-only .dp-compose:focus-within textarea { height: 96px; }
+body.expo-only .dp-compose .mic-btn { top: 4px; inset-inline-end: 4px; width: 36px; height: 36px; }
+body.expo-only .dp-compose .mic-status:empty, body.expo-only .dp-compose .mic-hint[hidden] { display: none; }
+body.expo-only .dp-compose .mic-status { flex-basis: 100%; margin-top: 0; }
+body.expo-only .dp-compose .dp-actions { flex: none; margin: 0; gap: 6px; }
+body.expo-only .dp-compose .dp-actions .btn-primary { flex: none; min-height: 40px; padding: 0 16px; border-radius: 14px; }
+body.expo-only .dp-compose .dp-actions .btn-ghost { display: none; }
+body.expo-only .dp-compose:focus-within .dp-actions { flex-basis: 100%; }
+body.expo-only .dp-compose:focus-within .dp-actions .btn-primary { flex: 2; }
+body.expo-only .dp-compose:focus-within .dp-actions .btn-ghost { display: inline-flex; flex: 1; min-height: 40px; }
+
+/* ۵ روز؛ روز انتخاب‌شده همیشه وسط است */
+body.expo-only .dp-nav { margin: 0; }
+body.expo-only .dp-strip { display: flex; align-items: stretch; gap: 8px; margin: 0 0 14px; }
+body.expo-only .dp-week { flex: 1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 0; padding: 0; overflow: visible; }
+body.expo-only .dp-wd { width: auto; min-width: 0; flex: none; padding: 8px 0 7px; gap: 2px; border-radius: 14px; background: #fffdf7; border: 1px solid #ddd3bd; }
+body.expo-only .dp-wd span { font-size: 12px; font-weight: 500; color: var(--mb-sub, #5d6b66); white-space: nowrap; }
+body.expo-only .dp-wd b { font-size: 20px; line-height: 1.3; font-weight: 500; color: var(--mb-ink, #14302f); }
+body.expo-only .dp-wd.now:not(.on) { border-color: var(--mb-teal, #0f766e); }
+body.expo-only .dp-wd.on { background: var(--mb-teal, #0f766e); border-color: var(--mb-teal, #0f766e); }
+body.expo-only .dp-wd.on span { color: #e6f4f1; }
+body.expo-only .dp-wd.on b { color: #fff; }
+body.expo-only .dp-cal-b { flex: none; width: 44px; min-height: 0; padding: 0; justify-content: center; border: 0; border-radius: 14px; background: #e1efeb; }
+body.expo-only .dp-cal-b svg { width: 22px; height: 22px; color: var(--mb-teal, #0f766e); }
+
+/* نوار هشدار: زمان‌های انتخاب‌شده + «تغییر» */
+body.expo-only .dp-rem { display: flex; align-items: center; gap: 8px; margin: 0; padding: 6px 10px; min-height: 46px; background: #fbf0d4; border: 1.5px dashed #d99a00; border-radius: 16px; }
+body.expo-only .dp-rem-t { flex: 1; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-height: 0; padding: 0; border: 0; background: none; text-align: start; }
+body.expo-only .dp-rem-ic { flex: none; width: 28px; height: 28px; border-radius: 50%; background: #f4d98a; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; }
+body.expo-only .dp-rc { font-size: 12px; background: #fffdf7; color: #7a4b00; border: 1px solid #d99a00; border-radius: 999px; padding: 2px 9px; }
+body.expo-only .dp-rc.off { border-style: dashed; opacity: .8; }
+body.expo-only .dp-rem-ed { margin-inline-start: auto; font-style: normal; font-size: 12px; color: #7a4b00; }
+
+/* هدر لیست کارها */
+body.expo-only .dp-list-h { display: flex; align-items: center; gap: 10px; margin: 18px 4px 8px; }
+body.expo-only .dp-list-t { flex: 1; min-width: 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; }
+body.expo-only .dp-list-t b { font-size: 15px; font-weight: 500; color: var(--mb-ink, #14302f); }
+body.expo-only .dp-list-t small { font-size: 12px; color: var(--mb-sub, #5d6b66); }
+body.expo-only .dp-pill { font-size: 12px; background: #e1efeb; color: var(--mb-teal, #0f766e); border-radius: 999px; padding: 1px 9px; }
+body.expo-only .dp-prog { height: 4px; margin: 0 4px 10px; }
+
+/* کارها: هر کار یک کارت جدا با نوار رنگی کنارش */
+body.expo-only .dp-sec { margin-bottom: 0; }
+body.expo-only .dp-task { gap: 10px; min-height: 54px; margin-bottom: 10px; padding: 8px 12px; background: #fffdf7; border: 1px solid #ddd3bd; border-radius: 14px; box-shadow: inset -5px 0 0 var(--mb-teal, #0f766e); }
+body.expo-only .dp-over .dp-task { border-inline-start: 1px solid #ddd3bd; box-shadow: inset -5px 0 0 var(--danger, #b42318); }
+body.expo-only .dp-check { width: 24px; height: 24px; border-radius: 50%; }
+body.expo-only .dp-title { font-size: 15px; font-weight: 500; line-height: 1.5; }
+body.expo-only .dp-meta { gap: 6px; font-size: 11px; }
+body.expo-only .dp-al { color: #8a5a00; font-size: 11px; }
+body.expo-only .dp-time { flex: none; border: 0; border-radius: 10px; padding: 6px 10px; background: #e1efeb; color: var(--mb-teal, #0f766e); font-size: 14px; font-weight: 500; }
+body.expo-only .dp-task.is-done .dp-time { opacity: .6; }
+body.expo-only .dp-bell { width: 30px; height: 30px; }
+body.expo-only .dp-compose textarea::placeholder { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body.expo-only .dp-compose:focus-within textarea::placeholder { white-space: normal; }
